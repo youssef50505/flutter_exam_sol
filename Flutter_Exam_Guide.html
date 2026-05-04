@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المراجعة النهائية - فلاتر العملي</title>
+    <!-- استدعاء خطوط عصرية وراقية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- مكتبة تلوين الأكواد -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    
+    <style>
+        :root {
+            --bg: #050505;
+            --surface: rgba(24, 24, 27, 0.65);
+            --surface-header: rgba(0, 0, 0, 0.4);
+            --border: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(56, 189, 248, 0.5);
+            --text: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --accent: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.3);
+            --accent-dim: rgba(56, 189, 248, 0.1);
+            --highlight: #f43f5e;
+            --title-color: #ffffff;
+            --code-bg: rgba(0, 0, 0, 0.3);
+            --mac-code-bg: rgba(0, 0, 0, 0.3);
+            --grad-1: rgba(56, 189, 248, 0.08);
+            --grad-2: rgba(244, 63, 94, 0.05);
+            --scroll-thumb: #3f3f46;
+            --scroll-hover: #52525b;
+        }
+
+        :root.light-mode {
+            --bg: #f8fafc;
+            --surface: rgba(255, 255, 255, 0.7);
+            --surface-header: rgba(241, 245, 249, 0.8);
+            --border: rgba(0, 0, 0, 0.1);
+            --border-hover: rgba(2, 132, 199, 0.5);
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --accent: #0284c7;
+            --accent-glow: rgba(2, 132, 199, 0.2);
+            --accent-dim: rgba(2, 132, 199, 0.1);
+            --highlight: #e11d48;
+            --title-color: #0f172a;
+            --code-bg: #f1f5f9;
+            --mac-code-bg: #0f172a;
+            --grad-1: rgba(2, 132, 199, 0.05);
+            --grad-2: rgba(225, 29, 72, 0.05);
+            --scroll-thumb: #cbd5e1;
+            --scroll-hover: #94a3b8;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+            background: 
+                radial-gradient(circle at 15% 50%, var(--grad-1), transparent 25%),
+                radial-gradient(circle at 85% 30%, var(--grad-2), transparent 25%),
+                var(--bg);
+            background-color: var(--bg);
+            background-attachment: fixed;
+            color: var(--text);
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .main-title {
+            text-align: center;
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--title-color);
+            letter-spacing: -1px;
+        }
+
+        .main-subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 80px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            margin-top: 80px;
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 var(--accent-glow); }
+            70% { box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+        }
+
+        .section-number {
+            background-color: var(--accent-dim);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: 'Fira Code', monospace;
+            animation: pulse-glow 3s infinite;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--title-color);
+            margin: 0;
+        }
+
+        /* نافذة الكود بتصميم ماك */
+        .mac-window {
+            border-radius: 16px;
+            background-color: var(--surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            margin-bottom: 50px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+        }
+
+        .mac-header {
+            background-color: var(--surface-header);
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            direction: ltr;
+        }
+
+        .mac-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .mac-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .dot-red { background: #ef4444; }
+        .dot-yellow { background: #eab308; }
+        .dot-green { background: #22c55e; }
+
+        .mac-title {
+            margin-left: 20px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .code-content {
+            padding: 30px;
+            overflow-x: auto;
+            direction: ltr;
+            text-align: left;
+            background: var(--mac-code-bg) !important;
+        }
+        
+        .code-content pre {
+            margin: 0 !important;
+            padding: 0 !important;
+            background: transparent !important;
+            font-family: 'Fira Code', monospace !important;
+            font-size: 1.05rem !important;
+            line-height: 1.6;
+        }
+
+        /* شبكة الشرح التفصيلي المستفيض */
+        .explanation-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .explain-card {
+            background-color: var(--surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+        }
+
+        .explain-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5), 0 0 20px var(--accent-glow);
+        }
+
+        .card-code {
+            direction: ltr;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .card-code code {
+            font-family: 'Fira Code', monospace;
+            font-size: 1rem;
+            background-color: var(--code-bg);
+            color: var(--accent);
+            padding: 10px 15px;
+            border-radius: 8px;
+            display: inline-block;
+            border: 1px solid var(--border);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .card-text {
+            font-size: 1.25rem;
+            color: var(--text);
+            margin: 0;
+            line-height: 1.9;
+        }
+        
+        .card-text strong {
+            color: var(--highlight);
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+        
+        .card-text .note {
+            display: block;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed var(--border);
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        /* تجميل شريط التمرير */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--scroll-hover); }
+
+        /* الشاشات الصغيرة والهواتف (Responsive) */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 15px;
+            }
+            .main-title {
+                font-size: 2.2rem;
+            }
+            .main-subtitle {
+                font-size: 1.1rem;
+                margin-bottom: 40px;
+            }
+            .section-header {
+                margin-top: 50px;
+                margin-bottom: 20px;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .section-number {
+                font-size: 1.2rem;
+                padding: 6px 12px;
+            }
+            .mac-window {
+                margin-bottom: 30px;
+            }
+            .code-content {
+                padding: 15px;
+            }
+            .code-content pre {
+                font-size: 0.85rem !important;
+            }
+            .explain-card {
+                padding: 20px;
+            }
+            .card-code {
+                overflow-x: auto;
+            }
+            .card-code code {
+                font-size: 0.9rem;
+                white-space: nowrap;
+            }
+            .card-text {
+                font-size: 1.05rem;
+            }
+            .card-text .note {
+                font-size: 1rem;
+            }
+        }
+
+        /* زر التبديل بين الوضع المظلم والفاتح */
+        .theme-toggle {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background-color: var(--surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1) translateY(-5px);
+            border-color: var(--border-hover);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.3), 0 0 15px var(--accent-glow);
+        }
+    </style>
+</head>
+<body>
+
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark/Light Mode">
+        🌙
+    </button>
+
+    <div class="container">
+        <h1 class="main-title">المراجعة النهائية لفلاتر</h1>
+        <p class="main-subtitle">الشرح الموسع والأكثر تفصيلاً، لفهم دقيق وعميق لكل حرف في الكود قبل الامتحان.</p>
+
+        <!-- ======================= القسم الأول ======================= -->
+        <div class="section-header">
+            <span class="section-number">01</span>
+            <h2 class="section-title">شاشة تسجيل الدخول (Login Form)</h2>
+        </div>
+
+        <div class="mac-window">
+            <div class="mac-header">
+                <div class="mac-dots">
+                    <div class="mac-dot dot-red"></div>
+                    <div class="mac-dot dot-yellow"></div>
+                    <div class="mac-dot dot-green"></div>
+                </div>
+                <div class="mac-title">login_page.dart</div>
+            </div>
+            <div class="code-content">
+<pre><code class="language-dart">import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(home: LoginForm());
+  }
+}
+
+class LoginForm extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("login" ,style: TextStyle(color: const Color.fromARGB(255, 255, 255, 255)),),
+        backgroundColor:Colors.red.shade900,
+        ),
+        body: Stack(
+          children: [
+            Positioned.fill(child: Stack(
+              children: [
+                Image.asset(
+                  "images/sp.png",
+                  fit: BoxFit.cover,
+                  height: double.infinity,
+                  width: double.infinity,
+                ),
+                Container(color: Colors.red.shade900.withOpacity(0.3),)
+              ],
+            )
+            ),
+            Center(
+              child: SizedBox(
+                width: 500,
+                child: Card(
+                  margin: EdgeInsets.all(30),
+                  child: Padding(
+                    padding: EdgeInsets.all(30),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        TextField(
+                          decoration: InputDecoration(labelText: "Email"),
+                        ),
+                        SizedBox(height: 10,),
+                        TextField(
+                          obscureText: true,
+                          decoration: InputDecoration(labelText: "password"),
+                        ),
+                        SizedBox(height: 10,),
+                        ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor:Colors.red.shade900,
+                          ), 
+                          onPressed: () {},
+                           child: Text(
+                            "login",
+                           style:TextStyle(color: Color.fromARGB(255, 255, 255, 255))
+                           ),
+                        ),
+                      ],
+                    ),
+                    ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+  }
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="explanation-grid">
+            <div class="explain-card">
+                <div class="card-code"><code>import 'package:flutter/material.dart';</code></div>
+                <p class="card-text">
+                    <strong>الاستدعاء الأساسي (العمود الفقري):</strong><br> 
+                    تخيل أنك تبني منزلاً، لا يمكنك البناء بدون أدوات! هذا السطر يقوم بإحضار "صندوق الأدوات" الخاص بجوجل والذي يسمى (Material Design). 
+                    كل الكلمات والواجهات التي ستراها في الكود (مثل Scaffold, Text, AppBar, Center, Card) غير موجودة في لغة البرمجة الأساسية، بل تم استدعاؤها من هذه المكتبة الجاهزة. 
+                    <span class="note">🔹 الخلاصة: بدون هذا السطر، التطبيق لن يعمل وسيظهر الكود كله باللون الأحمر كأخطاء لأنه لن يتعرف على الأزرار والنصوص.</span>
+                </p>
+            </div>
+
+            <div class="explain-card">
+                <div class="card-code"><code>void main() { runApp(MyApp()); }</code></div>
+                <p class="card-text">
+                    <strong>نقطة الانطلاق (قلب التطبيق النابض):</strong><br> 
+                    الدالة <code>main()</code> هي البوابة الرئيسية التي يبدأ منها أي برنامج. بمجرد فتح المستخدم للتطبيق في هاتفه، يبحث المعالج فوراً عن هذه الدالة ليبدأ التنفيذ منها حصراً. 
+                    بداخلها وضعنا أمر <code>runApp()</code> وهو باختصار يقول لفلاتر: "قم بتشغيل واجهة المستخدم، وابدأ برسم الشاشة التي قمنا بتسميتها MyApp".
+                </p>
+            </div>
+
+            <div class="explain-card">
+                <div class="card-code"><code>return MaterialApp(home: LoginForm());</code></div>
+                <p class="card-text">
+                    <strong>الهيكل الخارجي الشامل:</strong><br> 
+                    <code>MaterialApp</code> هو بمثابة الغلاف الخارجي للتطبيق. لا تستخدمه سوى مرة واحدة فقط في الكود (وهنا استخدمناه داخل MyApp). وظيفته تهيئة التطبيق بالكامل لدعم الألوان والتنقلات والثيمات.
+                    <span class="note">🔹 خاصية <code>home: LoginForm()</code> مهمة جداً! فهي التي تخبر التطبيق ما هي <strong>الصفحة الأولى</strong> التي يجب أن تظهر في وجه المستخدم عند الفتح، وهنا أخبرناه أن يفتح شاشة "تسجيل الدخول".</span>
+                </p>
+            </div>
+
+            <div class="explain-card">
+                <div class="card-code"><code>return Scaffold( ... )</code></div>
+                <p class="card-text">
+                    <strong>السقالة (هيكل الصفحة الأساسي):</strong><br> 
+                    كلمة <code>Scaffold</code> تعني حرفياً "السقالة" المستخدمة في البناء. في فلاتر، لا يمكنك رمي الأزرار والنصوص في الفراغ! تحتاج إلى Scaffold ليعطيك صفحة بيضاء مقسمة وجاهزة. فهو يجهز لك تلقائياً مساحة مخصصة للشريط العلوي (AppBar)، ومساحة للمحتوى الأوسط (body). باختصار: أي صفحة جديدة تنشئها يجب أن تبدأ بـ Scaffold.
+                </p>
+            </div>
+
+            <div class="explain-card">
+                <div class="card-code"><code>body: Stack( children: [ ... ] )</code></div>
+                <p class="card-text">
+                    <strong>نظام الطبقات ثلاثي الأبعاد:</strong><br> 
+                    عنصر <code>Stack</code> هو أحد أقوى وأمتع العناصر في فلاتر! في العادة يتم رص العناصر بجانب بعضها (Row) أو تحت بعضها (Column). لكن Stack يسمح لك برص العناصر <strong>"فوق بعضها البعض"</strong> كأنها طبقات (مثل طبقات الفوتوشوب). 
+                    <span class="note">🔹 العنصر الأول في القائمة يوضع في الخلف تماماً، والعنصر الذي يليه يُرسم فوقه. هنا استخدمناه لكي نضع صورة في الخلفية تماماً، وفوقها نضع مربع تسجيل الدخول ليعطي تصميماً احترافياً ومدمجاً.</span>
+                </p>
+            </div>
+
+            <div class="explain-card">
+                <div class="card-code"><code>Positioned.fill(child: Stack( ... ))</code></div>
+                <p class="card-text">
+                    <strong>تمديد وإجبار الخلفية:</strong><br> 
+                    العنصر الأول داخل الطبقات تم تغليفه بـ <code>Positioned.fill</code>. لماذا؟ لكي نُجبر هذا العنصر على التمدد من جميع النواحي ليملأ الشاشة بأكملها (من الزاوية للزاوية) كخلفية ثابتة. وبداخله وضعنا Stack آخر لأننا نريد دمج صورة مع فلتر لوني.
+                </p>
+            </div>
+
+            <div class="explain-card">
+                <div class="card-code"><code>Image.asset( "images/sp.png", fit: BoxFit.cover, ... )</code></div>
+                <p class="card-text">
+                    <strong>استدعاء وضبط أبعاد الصورة:</strong><br> 
+                    دالة <code>Image.asset</code> تستخدم لجلب الصور المحفوظة يدوياً داخل ملفات المشروع. 
+                    <span class="note">🔹 خاصية <code>fit: BoxFit.cover</code> في غاية الأهمية! فهي تضمن أن الصورة ستتمدد وتكبر لتغطي كل بيكسل في الشاشة بدون أن تترك أي حواف بيضاء فارغة، وبدون أن يتم تشويه (مط) أبعاد الصورة الأصلية. إذا كانت الصورة أعرض من الشاشة، سيتم ببساطة قص الأطراف الزائدة بشكل متناسق.</span>
+                </p>
+            </div>
+
+            <div class="explain-card">
+                <div class="card-code"><code>Container(color: Colors.red.shade900.withOpacity(0.3))</code></div>
+                <p class="card-text">
+                    <strong>صنع فلتر لوني (اللمسة السحرية للصورة):</strong><br> 
+                    هذا الكود ببساطة عبارة عن "مربع فارغ" <code>Container</code> قمنا بتلوينه باللون الأحمر الداكن، وأضفنا له خاصية الشفافية بنسبة 30% عبر <code>withOpacity(0.3)</code>.
+                    <span class="note">🔹 لماذا فعلنا ذلك؟ لأننا وضعناه في طبقة فوق الصورة الأصلية، مما يصنع تأثيراً جمالياً رائعاً وكأننا وضعنا ورقة "سلوفان أحمر شفاف" على الصورة. هذا التأثير يساعد جداً في جعل المربع الأبيض الذي سيوضع فوقهم بارزاً والعين ترتاح عند القراءة.</span>
+                </p>
+            </div>
+
+            <div class="explain-card">
+                <div class="card-code"><code>Center( child: SizedBox( width: 500, child: Card(...) ) )</code></div>
+                <p class="card-text">
+                    <strong>توسيط وتحديد حجم بطاقة التسجيل:</strong><br> 
+                    نحن الآن في الطبقة العلوية من الشاشة (فوق الخلفية والصورة). استخدمنا <code>Center</code> لجعل مربع التسجيل يتمركز في منتصف الشاشة بدقة مهما كان حجم الهاتف.
+                    <span class="note">🔹 لماذا استخدمنا <code>SizedBox</code> بـ عرض 500؟ لكي نمنع البطاقة من التمدد بشكل مبالغ فيه وقبيح إذا تم فتح التطبيق من شاشة تابلت عريضة أو شاشة كمبيوتر. هكذا نضمن أن العرض لن يتجاوز 500 بيكسل أبداً ويحافظ على أناقته. بعد ذلك استخدمنا <code>Card</code> وهي المسؤولة عن رسم المربع الأبيض ذو الحواف الدائرية والظل الأنيق.</span>
+                </p>
+            </div>
+
+            <div class="explain-card">
+                <div class="card-code"><code>margin: EdgeInsets.all(30) | padding: EdgeInsets.all(30)</code></div>
+                <p class="card-text">
+                    <strong>الفرق الدقيق بين Margin و Padding:</strong><br> 
+                    هذان المصطلحان مهمان جداً وقد تُسأل عنهما. 
+                    الـ <code>margin</code> هو مسافة "خارجية" (كأنك تبعد الكرسي عن الحائط). فهو يقوم بإبعاد البطاقة نفسها عن حواف الشاشة الخارجية بمسافة 30 بيكسل لكي لا تلتصق بالحدود.
+                    <br>أما الـ <code>padding</code> فهو مسافة "داخلية" (كالبطانة داخل الصندوق). أي أنه يدفع حقول الإدخال والكلام إلى الداخل مسافة 30 بيكسل لكي لا تلتصق بحواف البطاقة البيضاء نفسها، ليكون الشكل الداخلي مرتباً.
+                </p>
+            </div>
+
+            <div class="explain-card">
+                <div class="card-code"><code>Column( mainAxisSize: MainAxisSize.min, children: [ ... ] )</code></div>
+                <p class="card-text">
+                    <strong>الترتيب العمودي للمحتوى الداخلي:</strong><br> 
+                    لكي نضع حقل الإيميل، تحته حقل الباسورد، وتحته زر التسجيل.. نستخدم عنصر <code>Column</code> الذي يرتب العناصر عمودياً (من الأعلى للأسفل).
+                    <span class="note">🔹 خاصية <code>MainAxisSize.min</code> في غاية الأهمية! العمود بطبيعته يحب التمدد ليأخذ كامل مساحة الشاشة طولياً (لأقصى حد). هذه الخاصية تكبح جماحه وتخبره أن يكتفي بأخذ مساحة تكفي العناصر الموجودة بداخله فقط (الحد الأدنى)، وإلا ستصبح البطاقة طويلة جداً وتمتد حتى آخر الشاشة بغير داعٍ.</span>
+                </p>
+            </div>
+
+            <div class="explain-card">
+                <div class="card-code"><code>TextField( decoration: InputDecoration(labelText: "Email") )</code></div>
+                <p class="card-text">
+                    <strong>مربع الإدخال (TextField):</strong><br> 
+                    هو الحقل التفاعلي الذي يسمح للمستخدم بفتح الكيبورد وكتابة الإيميل الخاص به. واستخدمنا خاصية <code>decoration</code> لنتمكن من تزيين وتنسيق هذا الحقل. كلمة <code>labelText</code> تضع نص "Email" داخل الحقل، وبمجرد أن يلمس المستخدم الحقل ليبدأ الكتابة، يرتفع هذا النص ليستقر كعنوان صغير أعلى الحقل بتأثير حركي لطيف.
+                </p>
+            </div>
+
+            <div class="explain-card">
+                <div class="card-code"><code>TextField( obscureText: true, ... )</code></div>
+                <p class="card-text">
+                    <strong>حقل الرقم السري (التشفير البصري):</strong><br> 
+                    هذا الحقل يشبه السابق تماماً ولكن مع إضافة سطر واحد سحري لا غنى عنه في حقول المرور: <code>obscureText: true</code>. 
+                    هذه الخاصية (وتعني: إخفاء وتغميق النص) هي المسؤولة عن إخفاء الحروف أثناء كتابتها وتحويلها إلى نقاط (•) أو نجوم (*) لحماية كلمة المرور من المتطفلين بجانبك!
+                </p>
+            </div>
+
+            <div class="explain-card">
+                <div class="card-code"><code>SizedBox(height: 10)</code></div>
+                <p class="card-text">
+                    <strong>الفواصل الرأسية (المسافات الصامتة):</strong><br> 
+                    في فلاتر، إحدى أسهل الطرق لعمل مسافة فارغة بين عنصرين هي وضع "صندوق فارغ". <code>SizedBox(height: 10)</code> يخلق مسافة عمودية وهمية قدرها 10 بيكسل للفصل بين حقل الإيميل وحقل الباسورد، وكذلك قبل الزر، لئلا تلتصق العناصر ببعضها ويكون التصميم مخنوقاً ومكتظاً.
+                </p>
+            </div>
+            
+            <div class="explain-card">
+                <div class="card-code"><code>ElevatedButton( style: ElevatedButton.styleFrom( ... ) )</code></div>
+                <p class="card-text">
+                    <strong>زر الدخول البارز:</strong><br> 
+                    <code>ElevatedButton</code> هو الزر الأساسي المرتفع ذو الظل الواضح. قمنا بتغيير لون خلفيته للأحمر الداكن ليتوافق مع ألوان الشريط العلوي. 
+                    <span class="note">🔹 خاصية <code>onPressed: () {}</code> هي الدالة التي يتم تنفيذها فور نقر المستخدم على الزر. الأقواس هنا فارغة مما يعني أن الزر مجرد تصميم شكلي حالياً ولن يقوم بعمليات برمجية لتسجيل الدخول. أما <code>child</code> فيحتوي على النص المكتوب داخل الزر "login" ولوناه بالأبيض ليبرز بقوة على الخلفية الحمراء.</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- ======================= القسم الثاني ======================= -->
+        <div class="section-header">
+            <span class="section-number">02</span>
+            <h2 class="section-title">شاشة الملف الشخصي (Profile Page)</h2>
+        </div>
+
+        <div class="mac-window">
+            <div class="mac-header">
+                <div class="mac-dots">
+                    <div class="mac-dot dot-red"></div>
+                    <div class="mac-dot dot-yellow"></div>
+                    <div class="mac-dot dot-green"></div>
+                </div>
+                <div class="mac-title">profile_page.dart</div>
+            </div>
+            <div class="code-content">
+<pre><code class="language-dart">import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(home: Profile());
+  }
+}
+
+class Profile extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("profile"),
+      backgroundColor: const Color.fromARGB(255, 153, 24, 15),),
+      body: Center(
+        
+        child: SizedBox(
+          width: 500,
+          child: Card(
+            margin: EdgeInsets.all(20),
+            elevation: 5,
+            child: Padding(
+              padding: EdgeInsets.all(20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CircleAvatar(
+                    radius: 70,
+                    backgroundImage: 
+                    AssetImage("images/sp.png"),
+                    
+                  ),
+                  SizedBox(height: 20),
+                  ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color.fromARGB(255, 153, 24, 15),
+                    foregroundColor: Colors.white,
+                  ),
+                  onPressed: () {
+                    
+                  },
+                  child: Text("Edit Profile"),  
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+      
+    );
+    
+  }
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="explanation-grid">
+            <div class="explain-card">
+                <div class="card-code"><code>appBar: AppBar( backgroundColor: const Color.fromARGB(255, 153, 24, 15) )</code></div>
+                <p class="card-text">
+                    <strong>لون الشريط العلوي المخصص بدقة:</strong><br> 
+                    في العادة نستخدم ألواناً جاهزة مثل <code>Colors.red</code>، ولكن هنا احتجنا للون "عنابي" محدد جداً لا يوجد في القائمة الجاهزة السريعة. 
+                    لذا استخدمنا الدالة <code>Color.fromARGB</code> للدمج الدقيق. الحرف A يمثل الشفافية والوضوح (255 للوضوح الكامل)، ثم نقوم بخلط درجات الألوان الثلاثة (R=153 أحمر)، (G=24 أخضر)، (B=15 أزرق). بمزج هذه القيم ينتج لنا اللون العنابي الفخم المطلوب لصفحة الملف الشخصي.
+                </p>
+            </div>
+
+            <div class="explain-card">
+                <div class="card-code"><code>Card( elevation: 5, ... )</code></div>
+                <p class="card-text">
+                    <strong>ظل البطاقة ومدى ارتفاعها (Elevation):</strong><br> 
+                    البطاقة <code>Card</code> لها خاصية مميزة تسمى <code>elevation</code> (وتعني حرفياً الارتفاع). في فلسفة جوجل التصميمية، كلما زاد الرقم، كلما بدا للمستخدم أن البطاقة "ترتفع أكثر" عن الشاشة وتقترب منه. وهذا يتم برمجياً عن طريق رسم "ظل أسود" أكثر كثافة واتساعاً أسفلها. إعطاؤها قيمة 5 يصنع بروزاً وظلاً أنيقاً جداً يضيف عمقاً للتصميم.
+                </p>
+            </div>
+
+            <div class="explain-card">
+                <div class="card-code"><code>CircleAvatar( radius: 70, backgroundImage: AssetImage("images/sp.png") )</code></div>
+                <p class="card-text">
+                    <strong>الصورة الدائرية (الويدجت السحري للملفات الشخصية):</strong><br> 
+                    إذا أردت وضع صورة بشكل دائري (كما هو المعتاد عالمياً في صور الملفات الشخصية في واتساب أو انستجرام)، فلا تتعب نفسك بقص الصورة، فلاتر يوفر لك عنصر <code>CircleAvatar</code> الجاهز للقيام بهذه المهمة.
+                    <span class="note">🔹 خاصية <code>radius: 70</code> تحدد طول "نصف القطر" بـ 70 بيكسل (وكلما كبر الرقم، زاد حجم الدائرة وتوسعت). ثم نمرر الصورة التي نريدها عبر خاصية <code>backgroundImage</code> ليقوم العنصر بعرضها بشكل مقصوص ومثالي داخل هذه الدائرة.</span>
+                </p>
+            </div>
+
+            <div class="explain-card">
+                <div class="card-code"><code>ElevatedButton( style: ElevatedButton.styleFrom( foregroundColor: Colors.white ) )</code></div>
+                <p class="card-text">
+                    <strong>التحكم الموحد بألوان محتوى الزر (اللون الأمامي):</strong><br> 
+                    بدلاً من تلوين كل نص أو أيقونة داخل الزر بشكل فردي، توفر لنا خاصية <code>foregroundColor</code> (اللون الأمامي أو لون الواجهة) داخل إعدادات الزر طريقة ذكية وسريعة للتحكم. بمجرد وضعها على اللون الأبيض <code>Colors.white</code>، سيتم إجبار <strong>أي محتوى</strong> يُكتب داخل هذا الزر على أخذ اللون الأبيض تلقائياً، ليكون التباين ممتازاً وواضحاً جداً مع لون الخلفية العنابي الداكن للزر.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-dart.min.js"></script>
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const root = document.documentElement;
+
+        // Check for saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            root.classList.add('light-mode');
+            themeToggle.textContent = '☀️';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            root.classList.toggle('light-mode');
+            const isLight = root.classList.contains('light-mode');
+            
+            // Update icon
+            themeToggle.textContent = isLight ? '☀️' : '🌙';
+            
+            // Save preference
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        });
+    </script>
+</body>
+</html>
