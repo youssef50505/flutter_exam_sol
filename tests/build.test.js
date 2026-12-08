@@ -36,7 +36,9 @@ test("the page loads nothing from a third party", () => {
 test("Prism and the Dart grammar are bundled from the pinned package", () => {
   const prism = fs.readFileSync(path.join(DIST, "assets/prism.js"), "utf8");
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "node_modules/prismjs/package.json"), "utf8"));
-  assert.strictEqual(pkg.version, "1.29.0");
+  const pinned = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8")).devDependencies.prismjs;
+  assert.strictEqual(pkg.version, pinned.replace(/^[\^~]/, ""),
+    "the installed Prism must be the version package.json pins");
   assert.ok(prism.includes("dart"), "the Dart grammar is missing from the bundle");
   assert.ok(prism.includes("highlightAll"), "Prism would not highlight the page automatically");
   assert.ok(!/https?:\/\/cdnjs/.test(prism));
