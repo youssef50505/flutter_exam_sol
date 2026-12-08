@@ -1,0 +1,22 @@
+{
+  "name": "flutter-practical-revision",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Arabic revision guide for Flutter's practical exam: annotated Dart code, section by section.",
+  "author": "Youssef Hassan",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "node build.mjs",
+    "start": "node server.mjs",
+    "serve": "npm run build && node server.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "html-minifier-terser": "7.2.0",
+    "prismjs": "1.29.0"
+  },
+  "license": "MIT"
+}

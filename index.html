@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>المراجعة النهائية - فلاتر العملي</title>
     <!-- استدعاء خطوط عصرية وراقية -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-    <!-- مكتبة تلوين الأكواد -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <link rel="preload" href="fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/cairo-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="fonts/fonts.css">
+    <!-- مكتبة تلوين الأكواد (نسخة محلية مبنية من npm) -->
+    <link rel="stylesheet" href="prism.css" />
     
     <style>
         :root {
@@ -330,12 +330,33 @@
             border-color: var(--border-hover);
             box-shadow: 0 15px 25px rgba(0,0,0,0.3), 0 0 15px var(--accent-glow);
         }
+        /* أيقونات زر الثيم: الشمس في الوضع الفاتح والقمر في المظلم */
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        .theme-toggle .icon-sun {
+            display: none;
+        }
+
+        .light-mode .theme-toggle .icon-sun {
+            display: block;
+        }
+
+        .light-mode .theme-toggle .icon-moon {
+            display: none;
+        }
     </style>
 </head>
 <body>
 
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark/Light Mode">
-        🌙
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark or light mode" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
     </button>
 
     <div class="container">
@@ -443,7 +464,7 @@ class LoginForm extends StatelessWidget {
                     <strong>الاستدعاء الأساسي (العمود الفقري):</strong><br> 
                     تخيل أنك تبني منزلاً، لا يمكنك البناء بدون أدوات! هذا السطر يقوم بإحضار "صندوق الأدوات" الخاص بجوجل والذي يسمى (Material Design). 
                     كل الكلمات والواجهات التي ستراها في الكود (مثل Scaffold, Text, AppBar, Center, Card) غير موجودة في لغة البرمجة الأساسية، بل تم استدعاؤها من هذه المكتبة الجاهزة. 
-                    <span class="note">🔹 الخلاصة: بدون هذا السطر، التطبيق لن يعمل وسيظهر الكود كله باللون الأحمر كأخطاء لأنه لن يتعرف على الأزرار والنصوص.</span>
+                    <span class="note">الخلاصة: بدون هذا السطر، التطبيق لن يعمل وسيظهر الكود كله باللون الأحمر كأخطاء لأنه لن يتعرف على الأزرار والنصوص.</span>
                 </p>
             </div>
 
@@ -461,7 +482,7 @@ class LoginForm extends StatelessWidget {
                 <p class="card-text">
                     <strong>الهيكل الخارجي الشامل:</strong><br> 
                     <code>MaterialApp</code> هو بمثابة الغلاف الخارجي للتطبيق. لا تستخدمه سوى مرة واحدة فقط في الكود (وهنا استخدمناه داخل MyApp). وظيفته تهيئة التطبيق بالكامل لدعم الألوان والتنقلات والثيمات.
-                    <span class="note">🔹 خاصية <code>home: LoginForm()</code> مهمة جداً! فهي التي تخبر التطبيق ما هي <strong>الصفحة الأولى</strong> التي يجب أن تظهر في وجه المستخدم عند الفتح، وهنا أخبرناه أن يفتح شاشة "تسجيل الدخول".</span>
+                    <span class="note">خاصية <code>home: LoginForm()</code> مهمة جداً! فهي التي تخبر التطبيق ما هي <strong>الصفحة الأولى</strong> التي يجب أن تظهر في وجه المستخدم عند الفتح، وهنا أخبرناه أن يفتح شاشة "تسجيل الدخول".</span>
                 </p>
             </div>
 
@@ -478,7 +499,7 @@ class LoginForm extends StatelessWidget {
                 <p class="card-text">
                     <strong>نظام الطبقات ثلاثي الأبعاد:</strong><br> 
                     عنصر <code>Stack</code> هو أحد أقوى وأمتع العناصر في فلاتر! في العادة يتم رص العناصر بجانب بعضها (Row) أو تحت بعضها (Column). لكن Stack يسمح لك برص العناصر <strong>"فوق بعضها البعض"</strong> كأنها طبقات (مثل طبقات الفوتوشوب). 
-                    <span class="note">🔹 العنصر الأول في القائمة يوضع في الخلف تماماً، والعنصر الذي يليه يُرسم فوقه. هنا استخدمناه لكي نضع صورة في الخلفية تماماً، وفوقها نضع مربع تسجيل الدخول ليعطي تصميماً احترافياً ومدمجاً.</span>
+                    <span class="note">العنصر الأول في القائمة يوضع في الخلف تماماً، والعنصر الذي يليه يُرسم فوقه. هنا استخدمناه لكي نضع صورة في الخلفية تماماً، وفوقها نضع مربع تسجيل الدخول ليعطي تصميماً احترافياً ومدمجاً.</span>
                 </p>
             </div>
 
@@ -495,7 +516,7 @@ class LoginForm extends StatelessWidget {
                 <p class="card-text">
                     <strong>استدعاء وضبط أبعاد الصورة:</strong><br> 
                     دالة <code>Image.asset</code> تستخدم لجلب الصور المحفوظة يدوياً داخل ملفات المشروع. 
-                    <span class="note">🔹 خاصية <code>fit: BoxFit.cover</code> في غاية الأهمية! فهي تضمن أن الصورة ستتمدد وتكبر لتغطي كل بيكسل في الشاشة بدون أن تترك أي حواف بيضاء فارغة، وبدون أن يتم تشويه (مط) أبعاد الصورة الأصلية. إذا كانت الصورة أعرض من الشاشة، سيتم ببساطة قص الأطراف الزائدة بشكل متناسق.</span>
+                    <span class="note">خاصية <code>fit: BoxFit.cover</code> في غاية الأهمية! فهي تضمن أن الصورة ستتمدد وتكبر لتغطي كل بيكسل في الشاشة بدون أن تترك أي حواف بيضاء فارغة، وبدون أن يتم تشويه (مط) أبعاد الصورة الأصلية. إذا كانت الصورة أعرض من الشاشة، سيتم ببساطة قص الأطراف الزائدة بشكل متناسق.</span>
                 </p>
             </div>
 
@@ -504,7 +525,7 @@ class LoginForm extends StatelessWidget {
                 <p class="card-text">
                     <strong>صنع فلتر لوني (اللمسة السحرية للصورة):</strong><br> 
                     هذا الكود ببساطة عبارة عن "مربع فارغ" <code>Container</code> قمنا بتلوينه باللون الأحمر الداكن، وأضفنا له خاصية الشفافية بنسبة 30% عبر <code>withOpacity(0.3)</code>.
-                    <span class="note">🔹 لماذا فعلنا ذلك؟ لأننا وضعناه في طبقة فوق الصورة الأصلية، مما يصنع تأثيراً جمالياً رائعاً وكأننا وضعنا ورقة "سلوفان أحمر شفاف" على الصورة. هذا التأثير يساعد جداً في جعل المربع الأبيض الذي سيوضع فوقهم بارزاً والعين ترتاح عند القراءة.</span>
+                    <span class="note">لماذا فعلنا ذلك؟ لأننا وضعناه في طبقة فوق الصورة الأصلية، مما يصنع تأثيراً جمالياً رائعاً وكأننا وضعنا ورقة "سلوفان أحمر شفاف" على الصورة. هذا التأثير يساعد جداً في جعل المربع الأبيض الذي سيوضع فوقهم بارزاً والعين ترتاح عند القراءة.</span>
                 </p>
             </div>
 
@@ -513,7 +534,7 @@ class LoginForm extends StatelessWidget {
                 <p class="card-text">
                     <strong>توسيط وتحديد حجم بطاقة التسجيل:</strong><br> 
                     نحن الآن في الطبقة العلوية من الشاشة (فوق الخلفية والصورة). استخدمنا <code>Center</code> لجعل مربع التسجيل يتمركز في منتصف الشاشة بدقة مهما كان حجم الهاتف.
-                    <span class="note">🔹 لماذا استخدمنا <code>SizedBox</code> بـ عرض 500؟ لكي نمنع البطاقة من التمدد بشكل مبالغ فيه وقبيح إذا تم فتح التطبيق من شاشة تابلت عريضة أو شاشة كمبيوتر. هكذا نضمن أن العرض لن يتجاوز 500 بيكسل أبداً ويحافظ على أناقته. بعد ذلك استخدمنا <code>Card</code> وهي المسؤولة عن رسم المربع الأبيض ذو الحواف الدائرية والظل الأنيق.</span>
+                    <span class="note">لماذا استخدمنا <code>SizedBox</code> بـ عرض 500؟ لكي نمنع البطاقة من التمدد بشكل مبالغ فيه وقبيح إذا تم فتح التطبيق من شاشة تابلت عريضة أو شاشة كمبيوتر. هكذا نضمن أن العرض لن يتجاوز 500 بيكسل أبداً ويحافظ على أناقته. بعد ذلك استخدمنا <code>Card</code> وهي المسؤولة عن رسم المربع الأبيض ذو الحواف الدائرية والظل الأنيق.</span>
                 </p>
             </div>
 
@@ -532,7 +553,7 @@ class LoginForm extends StatelessWidget {
                 <p class="card-text">
                     <strong>الترتيب العمودي للمحتوى الداخلي:</strong><br> 
                     لكي نضع حقل الإيميل، تحته حقل الباسورد، وتحته زر التسجيل.. نستخدم عنصر <code>Column</code> الذي يرتب العناصر عمودياً (من الأعلى للأسفل).
-                    <span class="note">🔹 خاصية <code>MainAxisSize.min</code> في غاية الأهمية! العمود بطبيعته يحب التمدد ليأخذ كامل مساحة الشاشة طولياً (لأقصى حد). هذه الخاصية تكبح جماحه وتخبره أن يكتفي بأخذ مساحة تكفي العناصر الموجودة بداخله فقط (الحد الأدنى)، وإلا ستصبح البطاقة طويلة جداً وتمتد حتى آخر الشاشة بغير داعٍ.</span>
+                    <span class="note">خاصية <code>MainAxisSize.min</code> في غاية الأهمية! العمود بطبيعته يحب التمدد ليأخذ كامل مساحة الشاشة طولياً (لأقصى حد). هذه الخاصية تكبح جماحه وتخبره أن يكتفي بأخذ مساحة تكفي العناصر الموجودة بداخله فقط (الحد الأدنى)، وإلا ستصبح البطاقة طويلة جداً وتمتد حتى آخر الشاشة بغير داعٍ.</span>
                 </p>
             </div>
 
@@ -566,7 +587,7 @@ class LoginForm extends StatelessWidget {
                 <p class="card-text">
                     <strong>زر الدخول البارز:</strong><br> 
                     <code>ElevatedButton</code> هو الزر الأساسي المرتفع ذو الظل الواضح. قمنا بتغيير لون خلفيته للأحمر الداكن ليتوافق مع ألوان الشريط العلوي. 
-                    <span class="note">🔹 خاصية <code>onPressed: () {}</code> هي الدالة التي يتم تنفيذها فور نقر المستخدم على الزر. الأقواس هنا فارغة مما يعني أن الزر مجرد تصميم شكلي حالياً ولن يقوم بعمليات برمجية لتسجيل الدخول. أما <code>child</code> فيحتوي على النص المكتوب داخل الزر "login" ولوناه بالأبيض ليبرز بقوة على الخلفية الحمراء.</span>
+                    <span class="note">خاصية <code>onPressed: () {}</code> هي الدالة التي يتم تنفيذها فور نقر المستخدم على الزر. الأقواس هنا فارغة مما يعني أن الزر مجرد تصميم شكلي حالياً ولن يقوم بعمليات برمجية لتسجيل الدخول. أما <code>child</code> فيحتوي على النص المكتوب داخل الزر "login" ولوناه بالأبيض ليبرز بقوة على الخلفية الحمراء.</span>
                 </p>
             </div>
         </div>
@@ -672,7 +693,7 @@ class Profile extends StatelessWidget {
                 <p class="card-text">
                     <strong>الصورة الدائرية (الويدجت السحري للملفات الشخصية):</strong><br> 
                     إذا أردت وضع صورة بشكل دائري (كما هو المعتاد عالمياً في صور الملفات الشخصية في واتساب أو انستجرام)، فلا تتعب نفسك بقص الصورة، فلاتر يوفر لك عنصر <code>CircleAvatar</code> الجاهز للقيام بهذه المهمة.
-                    <span class="note">🔹 خاصية <code>radius: 70</code> تحدد طول "نصف القطر" بـ 70 بيكسل (وكلما كبر الرقم، زاد حجم الدائرة وتوسعت). ثم نمرر الصورة التي نريدها عبر خاصية <code>backgroundImage</code> ليقوم العنصر بعرضها بشكل مقصوص ومثالي داخل هذه الدائرة.</span>
+                    <span class="note">خاصية <code>radius: 70</code> تحدد طول "نصف القطر" بـ 70 بيكسل (وكلما كبر الرقم، زاد حجم الدائرة وتوسعت). ثم نمرر الصورة التي نريدها عبر خاصية <code>backgroundImage</code> ليقوم العنصر بعرضها بشكل مقصوص ومثالي داخل هذه الدائرة.</span>
                 </p>
             </div>
 
@@ -687,8 +708,7 @@ class Profile extends StatelessWidget {
 
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-dart.min.js"></script>
+    <script src="prism.js"></script>
     <script>
         const themeToggle = document.getElementById('themeToggle');
         const root = document.documentElement;
@@ -697,15 +717,15 @@ class Profile extends StatelessWidget {
         const savedTheme = localStorage.getItem('theme');
         if (savedTheme === 'light') {
             root.classList.add('light-mode');
-            themeToggle.textContent = '☀️';
+            themeToggle.setAttribute('aria-pressed', 'true');
         }
 
         themeToggle.addEventListener('click', () => {
             root.classList.toggle('light-mode');
             const isLight = root.classList.contains('light-mode');
             
-            // Update icon
-            themeToggle.textContent = isLight ? '☀️' : '🌙';
+            // The icon follows the theme through CSS
+            themeToggle.setAttribute('aria-pressed', String(isLight));
             
             // Save preference
             localStorage.setItem('theme', isLight ? 'light' : 'dark');
